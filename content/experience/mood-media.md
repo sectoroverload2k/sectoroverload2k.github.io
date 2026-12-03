@@ -1,7 +1,7 @@
 ---
 title: "Mood Media"
 role: "Senior AWS Engineer"
-dates: "2025 – Present"
+dates: "Jan 2025 – Present"
 summary: "AWS, Terraform, infrastructure and DevOps."
 tags: ["AWS", "Terraform", "DevOps"]
 weight: 1

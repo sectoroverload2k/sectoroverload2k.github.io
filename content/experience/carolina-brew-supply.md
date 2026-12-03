@@ -1,7 +1,7 @@
 ---
 title: "Carolina Brew Supply"
 role: "Owner / Manager"
-dates: "Apr 2021 – May 2023"
+dates: "2019 – May 2023"
 summary: "AWS infrastructure, POS and e-commerce systems for a small business."
 tags: ["AWS", "CloudFormation", "SQS", "E-commerce"]
 weight: 2
