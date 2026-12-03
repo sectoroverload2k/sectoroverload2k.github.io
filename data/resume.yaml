@@ -57,7 +57,7 @@ skills:
 experience:
   - title: "Owner / Manager"
     company: "Carolina Brew Supply"
-    period: "Apr 2021 - May 2023"
+    period: "2019 - May 2023"
     highlights:
       - "Designed and hosted POS software, integrated with e-commerce site"
       - "Designed fault-tolerant and self-healing infrastructure using AWS CloudFormation"
