@@ -8,7 +8,8 @@
     {{ end }}
     <div class="card-grid">
       {{ range .RegularPagesRecursive.ByDate.Reverse }}
-      <a href="{{ .RelPermalink }}" class="card card-link">
+      {{ $topic := path.Base .Parent.RelPermalink }}
+      <a href="{{ .RelPermalink }}" class="card card-link wiki-card"{{ if fileExists (printf "static/images/wiki/%s.png" $topic) }} style="--art: url('/images/wiki/{{ $topic }}.png')"{{ end }}>
         {{ with .Params.category }}<span class="eyebrow">{{ . }}</span>{{ end }}
         <h3>{{ .Title }}</h3>
         <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>

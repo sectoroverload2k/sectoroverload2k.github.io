@@ -26,7 +26,7 @@ theme = "consultant"  # previous theme: "console" (kept in themes/ for rollback)
     url = "/#services"
     weight = 1
   [[menu.main]]
-    name = "Projects"
+    name = "Portfolio"
     url = "/portfolio/"
     weight = 2
   [[menu.main]]

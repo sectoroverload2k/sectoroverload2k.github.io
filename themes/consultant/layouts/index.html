@@ -18,13 +18,33 @@
   </div>
 </section>
 
-<!-- Trust bar -->
-<section class="trust">
-  <div class="container trust-inner">
-    <span class="trust-label">Experience with</span>
-    <ul>{{ range $data.clients }}<li>{{ . }}</li>{{ end }}</ul>
+<!-- Latest wiki articles -->
+{{ $articles := first 8 (where .Site.RegularPages "Section" "wiki").ByDate.Reverse }}
+{{ with $articles }}
+<section class="latest" data-carousel aria-label="Latest wiki articles">
+  <div class="container">
+    <div class="latest-head">
+      <span class="latest-label">Latest from the wiki</span>
+      <div class="carousel-nav">
+        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous articles"><i class="bi bi-chevron-left"></i></button>
+        <button type="button" class="carousel-btn" data-dir="1" aria-label="Next articles"><i class="bi bi-chevron-right"></i></button>
+        <a href="/wiki/" class="text-link">All articles <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="carousel-track latest-track" tabindex="0">
+      {{ range . }}
+      {{ $topic := path.Base .Parent.RelPermalink }}
+      <a href="{{ .RelPermalink }}" class="card card-link latest-card wiki-card"{{ if fileExists (printf "static/images/wiki/%s.png" $topic) }} style="--art: url('/images/wiki/{{ $topic }}.png')"{{ end }}>
+        <span class="eyebrow">{{ .Parent.Title }}</span>
+        <h3>{{ .Title }}</h3>
+        <p>{{ with .Description }}{{ . | truncate 140 }}{{ else }}{{ .Summary | plainify | truncate 140 }}{{ end }}</p>
+        <span class="meta">{{ .Date.Format "Jan 2, 2006" }}</span>
+      </a>
+      {{ end }}
+    </div>
   </div>
 </section>
+{{ end }}
 
 <!-- How I can help -->
 <section class="section" id="services">
@@ -57,13 +77,17 @@
 </section>
 
 <!-- Featured projects -->
-<section class="section projects-band" id="projects">
+<section class="section projects-band" id="projects" data-carousel aria-label="Featured projects">
   <div class="container">
     <div class="section-head">
       <h2 class="section-title">Featured Projects</h2>
-      <a href="/portfolio/" class="text-link">View all projects <i class="bi bi-arrow-right"></i></a>
+      <div class="carousel-nav">
+        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous projects"><i class="bi bi-chevron-left"></i></button>
+        <button type="button" class="carousel-btn" data-dir="1" aria-label="Next projects"><i class="bi bi-chevron-right"></i></button>
+        <a href="/portfolio/" class="text-link">Portfolio <i class="bi bi-arrow-right"></i></a>
+      </div>
     </div>
-    <div class="project-grid">
+    <div class="carousel-track project-track" tabindex="0">
       {{ range where (where .Site.RegularPages "Section" "portfolio") "Params.featured" true }}{{ partial "project-card.html" . }}{{ end }}
     </div>
   </div>
@@ -106,4 +130,6 @@
 </section>
 {{ $heroJS := resources.Get "js/hero-network.js" | minify | fingerprint }}
 <script src="{{ $heroJS.RelPermalink }}" defer></script>
+{{ $carouselJS := resources.Get "js/carousel.js" | minify | fingerprint }}
+<script src="{{ $carouselJS.RelPermalink }}" defer></script>
 {{ end }}
