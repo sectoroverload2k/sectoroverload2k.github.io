@@ -1,5 +1,7 @@
 {{/* Inner page title band. Pass the page as context. */}}
-<section class="page-hero">
+{{ $net := true }}
+<section class="page-hero{{ if $net }} page-hero-net{{ end }}">
+  {{ if $net }}<canvas class="hero-network" data-min-x="0.45" data-fade="0.55" data-density="11000" aria-hidden="true"></canvas>{{ end }}
   <div class="container">
     {{ if .IsPage }}
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -14,3 +16,4 @@
     {{ with .Description | default .Params.summary | default .Params.subtitle }}<p class="lead">{{ . }}</p>{{ end }}
   </div>
 </section>
+{{ if $net }}{{ $heroJS := resources.Get "js/hero-network.js" | minify | fingerprint }}<script src="{{ $heroJS.RelPermalink }}" defer></script>{{ end }}

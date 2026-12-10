@@ -73,6 +73,32 @@ p { margin: 0 0 1em; }
 .trust li { font-size: 1.15rem; font-weight: 600; color: #6C7685; padding: 0 20px; border-left: 1px solid #CDD3DC; }
 .trust li:first-child { border-left: 0; }
 
+/* Wiki carousel: dark blueprint band */
+.latest { background: var(--navy); border-top: 1px solid rgba(255,255,255,.08); padding: 24px 0 28px; }
+.latest-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.latest-label { font: 500 .85rem var(--serif); color: #C9D3E0; }
+.latest .text-link { color: var(--teal-light); }
+.carousel-nav { display: flex; align-items: center; gap: 8px; }
+.carousel-nav .text-link { margin-left: 8px; }
+.carousel-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .15s, color .15s, opacity .15s; }
+.carousel-btn:hover:not(:disabled) { background: var(--teal); color: #fff; border-color: var(--teal); }
+.carousel-btn:disabled { opacity: .35; cursor: default; }
+.carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 10px; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track > * { scroll-snap-align: start; }
+.latest-card { padding: 20px; }
+/* Etched topic art on wiki cards (same system as choosetriton.com's service tiles):
+   single-navy transparent PNG per wiki section, anchored bottom-right, faint. */
+.wiki-card { position: relative; overflow: hidden; isolation: isolate; }
+.wiki-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--art, none) no-repeat right 14px bottom 12px / auto min(62%, 170px); opacity: .13; transition: opacity .22s; }
+.wiki-card:hover::before { opacity: .2; }
+.latest .carousel-btn { background: transparent; border-color: rgba(255,255,255,.25); color: #fff; }
+.latest-card h3 { font-size: 1.05rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.latest-card p { flex: 1; font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.latest-card .meta { font-size: .8rem; }
+@media (max-width: 960px) { .carousel-track { grid-auto-columns: calc((100% - 24px) / 2); } }
+@media (max-width: 640px) { .carousel-track { grid-auto-columns: 85%; gap: 16px; } .carousel-btn { display: none; } }
+
 /* Sections */
 .section { padding: 72px 0; }
 .section-tight { padding: 48px 0; }
@@ -114,11 +140,8 @@ p { margin: 0 0 1em; }
 .result-row { grid-template-columns: repeat(2, 1fr); margin: 0 0 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 
 /* Projects band */
-.projects-band { background: var(--navy); }
-.projects-band .section-title { color: #fff; }
-.projects-band .section-title::after { background: rgba(255,255,255,.15); }
-.projects-band .text-link { color: var(--teal-light); }
-.projects-band .prose { color: #D5DEEA; }
+/* Featured projects: circuit-board traces on the light band, faded behind the heading */
+.projects-band { background-color: var(--band); background-image: linear-gradient(90deg, rgba(243,245,248,.92) 0%, rgba(243,245,248,.35) 55%, rgba(243,245,248,0) 100%), url("/images/wiki-circuit.svg"); background-size: auto, 200px 200px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .project-card { background: var(--navy-2); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #fff; transition: transform .15s, border-color .15s; }
 .project-card:hover { transform: translateY(-3px); border-color: var(--teal-light); }
@@ -164,6 +187,17 @@ p { margin: 0 0 1em; }
 
 /* CTA + footer */
 .cta-band { background: var(--navy); color: #fff; padding: 44px 0; border-top: 1px solid rgba(255,255,255,.12); }
+/* Blueprint grid on dark bands: fine 24px cells, heavier line every 5th */
+.latest, .cta-band {
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(92,196,200,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92,196,200,.07) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
 .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .cta-band h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .2em; }
 .cta-band p { color: #C3CEDD; margin: 0; }
@@ -181,6 +215,8 @@ p { margin: 0 0 1em; }
 .page-hero { background: var(--band); border-bottom: 1px solid var(--line); padding: 44px 0 40px; }
 .page-hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; }
 .page-hero .lead { margin: 0; }
+.page-hero-net { position: relative; overflow: hidden; }
+.page-hero-net > .container { position: relative; z-index: 1; }
 .breadcrumb { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
 .breadcrumb a { color: var(--teal); text-decoration: none; }
 .breadcrumb span { margin: 0 4px; }
